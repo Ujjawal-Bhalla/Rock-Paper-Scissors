@@ -1,0 +1,37 @@
+<script>
+    let humanscore=0,computerscore=0;
+    function getComputerChoice()
+    {
+        let x=Math.random();
+        if(x<=0.33)
+        return "Rock";
+        else if(x<=0.66)
+        return "Paper";
+        return "Scissors";
+    }
+    function getHumanChoice(user,choice)
+    {
+        if((user==="Rock"&&choice==="Scissors")||(user==="Paper"&&choice==="Rock")||(user==="Scissors"&&choice==="Paper")) return "User wins!";
+        else if(user===choice) return "Draw!";
+        return "Computer wins!";
+    }
+    function playround(n)
+    {
+        if(n==0)return;
+    let choice=getComputerChoice();
+    console.log(choice);
+    let user=prompt("Round "+(num-n+1)+"! Enter your choice");
+    user=user[0].toUpperCase() + user.slice(1).toLowerCase();
+    let result=getHumanChoice(user,choice);
+    console.log(result);
+    alert(result);
+    if(result==="User wins!")humanscore++;
+    else if(result==="Computer wins!")computerscore++;
+    console.log(humanscore+"-"+computerscore+"!");
+    alert(humanscore+"-"+computerscore+"!");
+    return playround(--n);
+    }
+    let n=parseInt(prompt("Enter the number of rounds you want to play!"));
+    let num=n;
+    playround(n);
+</script>
