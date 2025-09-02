@@ -1,5 +1,13 @@
+<label for="rounds">Enter number of rounds!</label>
+<input type="number" id="rounds" min="1">
+<button id="rock" disabled>Rock</button>
+<button id="paper" disabled>Paper</button>
+<button id="scissors" disabled>Scissors</button>
+<button id="restart" disabled>Restart Game</button>
+<div id="res"></div>
+<div id="score"></div>
 <script>
-    let humanscore=0,computerscore=0;
+    let humanscore=0,computerscore=0,totalrounds=0,currentrounds=0;
     function getComputerChoice()
     {
         let x=Math.random();
@@ -15,23 +23,49 @@
         else if(user===choice) return "Draw!";
         return "Computer wins!";
     }
-    function playround(n)
+    function playround(user)
     {
-        if(n==0)return;
     let choice=getComputerChoice();
-    console.log(choice);
-    let user=prompt("Round "+(num-n+1)+"! Enter your choice");
-    user=user[0].toUpperCase() + user.slice(1).toLowerCase();
     let result=getHumanChoice(user,choice);
-    console.log(result);
-    alert(result);
+    currentrounds++;
     if(result==="User wins!")humanscore++;
-    else if(result==="Computer wins!")computerscore++;
-    console.log(humanscore+"-"+computerscore+"!");
-    alert(humanscore+"-"+computerscore+"!");
-    return playround(--n);
+    else if(result==="Draw");
+    else computerscore++;
+    let res=document.getElementById("res");
+    let score=document.getElementById("score");
+    res.textContent=`Round ${currentrounds}/${totalrounds}:You chose ${user}, computer chose ${choice} -> result:${result}`;
+    score.textContent=`score:${humanscore}-${computerscore}`;
+    if(currentrounds===totalrounds){
+        let finalmsg=humanscore>computerscore?"User wins!":(computerscore>humanscore?"Computer wins!":"Draw!");
+        res.innerHTML+=`<br><b>Game Over!  ${finalmsg}</b>`;
+        toggleButtons(true);
+        document.getElementById("restart").disabled = false;
     }
-    let n=parseInt(prompt("Enter the number of rounds you want to play!"));
-    let num=n;
-    playround(n);
+    }
+    document.getElementById("rock").addEventListener("click",()=>playround("Rock"));
+    document.getElementById("paper").addEventListener("click",()=>playround("Paper"));
+    document.getElementById("scissors").addEventListener("click",()=>playround("Scissors"));
+     document.getElementById("restart").addEventListener("click", () => {
+        resetGame();
+        document.getElementById("restart").disabled = true;
+    });
+    document.getElementById("rounds").addEventListener("change", (e) => {
+        totalrounds = parseInt(e.target.value);
+        resetGame();
+    });
+    function resetGame() {
+        humanscore = 0;
+        computerscore = 0;
+        currentrounds = 0;
+
+        document.getElementById("res").textContent = "Game is ready!";
+        document.getElementById("score").textContent = "";
+
+        if (totalrounds > 0) toggleButtons(false);
+    };
+    function toggleButtons(disabled) {
+        document.getElementById("rock").disabled = disabled;
+        document.getElementById("paper").disabled = disabled;
+        document.getElementById("scissors").disabled = disabled;
+    }
 </script>
