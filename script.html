@@ -29,8 +29,7 @@
     let result=getHumanChoice(user,choice);
     currentrounds++;
     if(result==="User wins!")humanscore++;
-    else if(result==="Draw");
-    else computerscore++;
+    else if(result==="Computer wins!")computerscore++;
     let res=document.getElementById("res");
     let score=document.getElementById("score");
     res.textContent=`Round ${currentrounds}/${totalrounds}:You chose ${user}, computer chose ${choice} -> result:${result}`;
